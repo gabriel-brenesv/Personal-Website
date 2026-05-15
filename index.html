@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Brenes — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0c0f0a;
+      --surface:  #141710;
+      --border:   #1e2318;
+      --accent:   #9bff57;
+      --accent2:  #57c8ff;
+      --muted:    #4a5240;
+      --text:     #d4d9cc;
+      --heading:  #eef2e8;
+      --mono: 'DM Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+      --serif: 'DM Serif Display', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(12,15,10,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      color: var(--accent);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: .04;
+      background-image:
+        linear-gradient(var(--accent) 1px, transparent 1px),
+        linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,255,87,.06) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; max-width: 760px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--mono); font-size: .75rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--accent);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: var(--heading);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -.02em;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--mono); font-size: .78rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .75rem 1.75rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; }
+    .section-inner { max-width: 860px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--mono); font-size: .72rem;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .75rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; max-width: 48px;
+      height: 1px; background: var(--accent); opacity: .5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--heading);
+      margin-bottom: 2.5rem;
+      letter-spacing: -.01em;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--text); margin-bottom: 1rem; line-height: 1.85; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .goal-box {
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      font-size: .9rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .goal-box strong {
+      display: block; font-family: var(--mono);
+      font-size: .7rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .5rem;
+    }
+    .lang-row {
+      display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem;
+    }
+    .lang-tag {
+      font-family: var(--mono); font-size: .72rem;
+      letter-spacing: .08em;
+      padding: .3rem .75rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-group { }
+    .skill-group-title {
+      font-family: var(--mono); font-size: .68rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: .85rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: .875rem; color: var(--text);
+      padding: .3rem 0;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .skill-list li::before {
+      content: '›'; color: var(--accent); font-size: 1rem; line-height: 1;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .cert-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 1.4rem 1.5rem;
+      transition: border-color .2s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .cert-card:hover { border-color: var(--muted); transform: translateY(-3px); }
+    .cert-card:hover::before { transform: scaleX(1); }
+    .cert-issuer {
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .4rem;
+    }
+    .cert-name {
+      font-size: .95rem; font-weight: 500;
+      color: var(--heading); margin-bottom: .3rem;
+      line-height: 1.4;
+    }
+    .cert-meta {
+      font-family: var(--mono); font-size: .7rem;
+      color: var(--muted); margin-bottom: 1rem;
+    }
+    .cert-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-family: var(--mono); font-size: .7rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent2); text-decoration: none;
+      transition: color .2s;
+    }
+    .cert-link:hover { color: var(--accent); }
+    .cert-link svg { width: 11px; height: 11px; }
+    .cert-badge {
+      display: inline-block;
+      font-family: var(--mono); font-size: .62rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .15rem .55rem;
+      border-radius: 3px;
+      margin-bottom: .75rem;
+    }
+    .badge-part { background: rgba(155,255,87,.1); color: var(--accent); }
+    .badge-aprov { background: rgba(87,200,255,.1); color: var(--accent2); }
+
+    /* ── LEARNING ── */
+    #learning { background: var(--surface); }
+    .learning-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .learn-card {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 1.4rem; background: var(--bg);
+    }
+    .learn-icon {
+      font-size: 1.4rem; margin-bottom: .75rem;
+    }
+    .learn-title {
+      font-size: .9rem; font-weight: 500;
+      color: var(--heading); margin-bottom: .3rem;
+    }
+    .learn-desc {
+      font-size: .8rem; color: var(--text); line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name {
+      font-family: var(--mono); font-size: .78rem;
+      color: var(--accent); letter-spacing: .1em;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-family: var(--mono); font-size: .72rem;
+      color: var(--accent); text-decoration: none;
+      letter-spacing: .08em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .6s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+    .delay-4 { animation-delay: .4s; }
+
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.25rem; }
+      .hero { padding: 7rem 1.25rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .learning-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GB.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#learning">Learning</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-tag fade-in">Technology Student · Costa Rica</p>
+    <h1 class="fade-in delay-1">
+      Gabriel<br><em>Brenes</em>
+    </h1>
+    <p class="hero-sub fade-in delay-2">
+      Passionate about building expertise at the intersection of
+      artificial intelligence, data engineering, and cybersecurity.
+    </p>
+    <div class="hero-cta fade-in delay-3">
+      <a href="#certifications" class="btn btn-primary">View Certifications</a>
+      <a href="https://www.credly.com/users/gabriel-brenes.1213d46b" target="_blank" class="btn btn-ghost">Credly Profile ↗</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <h2>Who I am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Technology student with a focus on data, artificial intelligence, and cybersecurity.
+          Currently deepening my knowledge across multiple disciplines — from data pipelines
+          and visualization to network security and cloud infrastructure.
+        </p>
+        <p>
+          I'm pursuing a cybersecurity minor at Texas Tech University while continuously
+          expanding my technical toolkit through hands-on courses and certifications at
+          the Universidad de Costa Rica.
+        </p>
+        <div class="lang-row">
+          <span class="lang-tag">ES · Native</span>
+          <span class="lang-tag">EN · B2</span>
+          <span class="lang-tag">PT · B2</span>
+        </div>
+      </div>
+      <div>
+        <div class="goal-box">
+          <strong>Goal</strong>
+          Build expertise at the intersection of AI, data, and security —
+          contributing to systems that are both intelligent and resilient.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">Skills</p>
+    <h2>Technical stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-title">Programming & Query</p>
+        <ul class="skill-list">
+          <li>Python (basic)</li>
+          <li>SQL</li>
+          <li>Scripting fundamentals</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Data & Analytics</p>
+        <ul class="skill-list">
+          <li>Microsoft Power BI</li>
+          <li>Data visualization</li>
+          <li>Basic data analysis</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Cybersecurity Tools</p>
+        <ul class="skill-list">
+          <li>Nmap</li>
+          <li>Wireshark</li>
+          <li>Greenbone OpenVAS</li>
+          <li>Metasploit</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Operating Systems</p>
+        <ul class="skill-list">
+          <li>Linux</li>
+          <li>Windows</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Core Knowledge</p>
+        <ul class="skill-list">
+          <li>Networking fundamentals</li>
+          <li>Cybersecurity fundamentals</li>
+          <li>Cloud fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-label">Certifications</p>
+    <h2>Credentials</h2>
+    <div class="cert-grid">
+
+      <!-- IA Nivel 1 -->
+      <div class="cert-card">
+        <p class="cert-issuer">Universidad de Costa Rica</p>
+        <span class="cert-badge badge-part">Participación</span>
+        <p class="cert-name">Inteligencia Artificial</p>
+        <p class="cert-meta">Jul – Aug 2025 · 18 h</p>
+        <a href="./CertificacionIANivel1.jpeg" target="_blank" class="cert-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Power BI Nivel 1 -->
+      <div class="cert-card">
+        <p class="cert-issuer">Universidad de Costa Rica</p>
+        <span class="cert-badge badge-part">Participación</span>
+        <p class="cert-name">Análisis de Datos con Power BI — Nivel 1</p>
+        <p class="cert-meta">Jul – Aug 2025 · 24 h</p>
+        <a href="./CertificacionPowerBiNivel1.jpeg" target="_blank" class="cert-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Ciberseguridad Nivel 1 -->
+      <div class="cert-card">
+        <p class="cert-issuer">Universidad de Costa Rica</p>
+        <span class="cert-badge badge-aprov">Aprovechamiento · 87/100</span>
+        <p class="cert-name">Ciberseguridad 01 — Introducción</p>
+        <p class="cert-meta">Aug – Oct 2025 · 32 h</p>
+        <a href="./CertificacionCiberseguridadNivel1.jpeg" target="_blank" class="cert-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Excel Nivel 2 -->
+      <div class="cert-card">
+        <p class="cert-issuer">Universidad de Costa Rica</p>
+        <span class="cert-badge badge-part">Participación</span>
+        <p class="cert-name">Microsoft Excel — Nivel 2</p>
+        <p class="cert-meta">Sep – Oct 2025 · 24 h</p>
+        <a href="./CertificacionExcelNivelIntermedio.jpeg" target="_blank" class="cert-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Power BI Nivel 2 -->
+      <div class="cert-card">
+        <p class="cert-issuer">Universidad de Costa Rica</p>
+        <span class="cert-badge badge-part">Participación</span>
+        <p class="cert-name">Análisis de Datos con Power BI — Nivel 2</p>
+        <p class="cert-meta">Sep – Oct 2025 · 24 h</p>
+        <a href="./CertificacionPowerBiNivel2.jpeg" target="_blank" class="cert-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- IA Nivel 2 -->
+      <div class="cert-card">
+        <p class="cert-issuer">Universidad de Costa Rica</p>
+        <span class="cert-badge badge-part">Participación</span>
+        <p class="cert-name">Implementación de IA — Módulo 02</p>
+        <p class="cert-meta">Oct – Dec 2025 · 18 h</p>
+        <a href="./CertificacionIANivel2.jpeg" target="_blank" class="cert-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+    </div>
+
+    <p style="margin-top:2rem; font-family:var(--mono); font-size:.78rem; color:var(--text);">
+      More credentials on
+           <a href="https://www.credly.com/users/gabriel-brenes.1213d46b" target="_blank"
+         style="color:var(--accent2); text-decoration:none;">Credly ↗</a>
+      <br>
+      -- Additional completed coursework certifications are currently awaiting official release from the university. --
+      <br>
+    </p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CURRENTLY LEARNING -->
+<section id="learning">
+  <div class="section-inner">
+    <p class="section-label">Currently Learning</p>
+    <h2>Current Focus</h2>
+    <div class="learning-grid">
+      <div class="learn-card">
+        <div class="learn-icon">⚙️</div>
+        <p class="learn-title">Data Engineering & AI</p>
+        <p class="learn-desc">Pipelines, model deployment, and the infrastructure behind intelligent systems.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🔐</div>
+        <p class="learn-title">Cybersecurity</p>
+        <p class="learn-desc">Minor at Texas Tech University, focusing on network security and threat analysis.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">☁️</div>
+        <p class="learn-title">Cloud Technologies</p>
+        <p class="learn-desc">Cloud architecture fundamentals and services supporting scalable data workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Gabriel Brenes Vega © 2026</span>
+  <div class="footer-links">
+    <a href="mailto:gabrielbrenesvega11@hotmail.com">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
